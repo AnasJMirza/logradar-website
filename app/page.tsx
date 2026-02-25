@@ -513,6 +513,92 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Open Source Section */}
+      <section className="border-y border-border bg-card/50 py-20 sm:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="mx-auto max-w-3xl text-center mb-16">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/30 px-4 py-2">
+              <Github className="h-4 w-4 text-[var(--log-blue)]" />
+              <span className="text-sm font-medium">Open Source</span>
+            </div>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Built by the community, for developers
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              LogRadar is 100% open source. Contribute features, report bugs, or just browse the code. Everyone's contributions matter.
+            </p>
+          </AnimatedSection>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {[
+              {
+                title: "Contribute Code",
+                description: "Add features, fix bugs, improve performance. Whether it's your first contribution or your hundredth, we'd love your help.",
+                icon: Code2,
+                color: "var(--log-blue)",
+              },
+              {
+                title: "Report Issues",
+                description: "Found a bug? Have a feature idea? Open an issue on GitHub and help make LogRadar better for everyone.",
+                icon: Radar,
+                color: "var(--error-red)",
+              },
+              {
+                title: "Share & Spread",
+                description: "Love LogRadar? Star us on GitHub, tweet about it, or recommend it to your developer friends.",
+                icon: Download,
+                color: "var(--debug-green)",
+              },
+            ].map((item, index) => (
+              <FeatureCard key={item.title} delay={index * 0.1}>
+                <div className="flex flex-col rounded-lg border border-border bg-card p-6 transition-all hover:border-[var(--log-blue)]/50 hover:shadow-lg">
+                  <div 
+                    className="flex h-12 w-12 items-center justify-center rounded-lg mb-4"
+                    style={{ backgroundColor: `color-mix(in oklch, ${item.color} 20%, transparent)` }}
+                  >
+                    <item.icon className="h-6 w-6" style={{ color: item.color }} />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground flex-1 mb-4">{item.description}</p>
+                  <motion.a
+                    href="https://github.com/anasjmirza/logradar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-[var(--log-blue)] text-muted-foreground"
+                    whileHover={{ x: 4 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    Visit GitHub
+                    <ChevronRight className="h-4 w-4" />
+                  </motion.a>
+                </div>
+              </FeatureCard>
+            ))}
+          </div>
+
+          <AnimatedSection delay={0.3} className="mt-16 text-center">
+            <p className="mb-6 text-muted-foreground">
+              Have questions about contributing? Check out our GitHub repository.
+            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <Button 
+                size="lg" 
+                className="gap-2"
+                onClick={() => window.open('https://github.com/anasjmirza/logradar', '_blank')}
+              >
+                <Github className="h-5 w-5" />
+                Contribute on GitHub
+              </Button>
+            </motion.div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -534,7 +620,7 @@ export default function LandingPage() {
               <Button 
                 size="lg" 
                 className="w-full gap-2 sm:w-auto"
-                onClick={() => window.open('vscode:extension/logradar', '_blank')}
+                onClick={() => window.open('https://open-vsx.org/extension/anas/logradar', '_blank')}
               >
                 <Download className="h-5 w-5" />
                 Install in VS Code
@@ -543,7 +629,7 @@ export default function LandingPage() {
                 size="lg" 
                 variant="outline" 
                 className="w-full gap-2 sm:w-auto bg-transparent"
-                onClick={() => window.open('https://marketplace.visualstudio.com/items?itemName=logradar', '_blank')}
+                onClick={() => window.open('https://open-vsx.org/extension/anas/logradar', '_blank')}
               >
                 View on Marketplace
                 <ChevronRight className="h-4 w-4" />
@@ -573,11 +659,11 @@ export default function LandingPage() {
               <span className="text-lg font-semibold">LogRadar</span>
             </div>
             <div className="flex items-center gap-6">
-              <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+              <a href="https://github.com/anasjmirza/logradar" className="text-muted-foreground transition-colors hover:text-foreground">
                 <Github className="h-5 w-5" />
                 <span className="sr-only">GitHub</span>
               </a>
-              <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+              <a href="https://x.com/anasjmirza" className="text-muted-foreground transition-colors hover:text-foreground">
                 <Twitter className="h-5 w-5" />
                 <span className="sr-only">Twitter</span>
               </a>
