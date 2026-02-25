@@ -534,7 +534,7 @@ export default function LandingPage() {
               <Button 
                 size="lg" 
                 className="w-full gap-2 sm:w-auto"
-                onClick={() => window.open('vscode:extension/logradar', '_blank')}
+                onClick={() => window.open('https://open-vsx.org/extension/anas/logradar', '_blank')}
               >
                 <Download className="h-5 w-5" />
                 Install in VS Code
@@ -543,7 +543,7 @@ export default function LandingPage() {
                 size="lg" 
                 variant="outline" 
                 className="w-full gap-2 sm:w-auto bg-transparent"
-                onClick={() => window.open('https://marketplace.visualstudio.com/items?itemName=logradar', '_blank')}
+                onClick={() => window.open('https://open-vsx.org/extension/anas/logradar', '_blank')}
               >
                 View on Marketplace
                 <ChevronRight className="h-4 w-4" />
