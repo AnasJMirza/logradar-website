@@ -573,11 +573,11 @@ export default function LandingPage() {
               <span className="text-lg font-semibold">LogRadar</span>
             </div>
             <div className="flex items-center gap-6">
-              <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+              <a href="https://github.com/anasjmirza/logradar" className="text-muted-foreground transition-colors hover:text-foreground">
                 <Github className="h-5 w-5" />
                 <span className="sr-only">GitHub</span>
               </a>
-              <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+              <a href="https://x.com/anasjmirza" className="text-muted-foreground transition-colors hover:text-foreground">
                 <Twitter className="h-5 w-5" />
                 <span className="sr-only">Twitter</span>
               </a>
